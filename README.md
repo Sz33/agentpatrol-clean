@@ -1,154 +1,109 @@
-# AI Website Cloner Template
+# AgentPatrol — Landing Site
 
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template/stargazers"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <a href="https://discord.gg/hrTSX5yTpB"><img src="https://img.shields.io/discord/1400896964597383279?label=discord" alt="Discord" /></a>
+<a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <img src="https://img.shields.io/badge/Next.js-16.2.1-black" alt="Next.js 16" /> <img src="https://img.shields.io/badge/React-19-149eca" alt="React 19" />
 
-A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. 
+Marketing / landing site for **AgentPatrol — Runtime Security for AI Agents**.
 
-**Recommended: [Claude Code](https://docs.anthropic.com/en/docs/claude-code) with Opus 4.6 for best results** — but works with a variety of AI coding agents.
+> AgentPatrol sits below your agent stack and enforces exactly what AI agents can and cannot do — kernel-level security for autonomous AI.
 
-Point it at a URL, run `/clone-website`, and your AI agent will inspect the site, extract design tokens and assets, write component specs, and dispatch parallel builders to reconstruct every section.
-
-## Demo
-
-[![Watch the demo](docs/design-references/comparison.png)](https://youtu.be/O669pVZ_qr0)
-
-> Click the image above to watch the full demo on YouTube.
-
-## Quick Start
-
-1. **Clone this repository**
-   ```bash
-   git clone https://github.com/JCodesMore/ai-website-cloner-template.git my-clone
-   cd my-clone
-   ```
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-3. **Start your AI agent** — Claude Code recommended:
-   ```bash
-   claude --chrome
-   ```
-4. **Run the skill**:
-   ```
-   /clone-website <target-url1> [<target-url2> ...]
-   ```
-5. **Customize** (optional) — after the base clone is built, modify as needed
-
-> Using a different agent? Open `AGENTS.md` for project instructions — most agents pick it up automatically.
-
-## Supported Platforms
-
-| Agent                                                         | Status                     |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **Recommended** — Opus 4.6 |
-| [Codex CLI](https://github.com/openai/codex)                  | Supported                  |
-| [OpenCode](https://opencode.ai/)                              | Supported                  |
-| [GitHub Copilot](https://github.com/features/copilot)         | Supported                  |
-| [Cursor](https://cursor.com/)                                 | Supported                  |
-| [Windsurf](https://codeium.com/windsurf)                      | Supported                  |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli)     | Supported                  |
-| [Cline](https://github.com/cline/cline)                       | Supported                  |
-| [Roo Code](https://github.com/RooCodeInc/Roo-Code)            | Supported                  |
-| [Continue](https://continue.dev/)                             | Supported                  |
-| [Amazon Q](https://aws.amazon.com/q/developer/)               | Supported                  |
-| [Augment Code](https://www.augmentcode.com/)                  | Supported                  |
-| [Aider](https://aider.chat/)                                  | Supported                  |
-
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) 24+
-- An AI coding agent (see [Supported Platforms](#supported-platforms))
+A single-page, scroll-driven experience built with Next.js 16, a real-time 3D robot hero (Three.js / React Three Fiber), GSAP scroll animations, and a working early-access capture endpoint backed by Neon Postgres. Fully responsive down to mobile.
 
 ## Tech Stack
 
-- **Next.js 16** — App Router, React 19, TypeScript strict
-- **shadcn/ui** — Radix primitives + Tailwind CSS v4
-- **Tailwind CSS v4** — oklch design tokens
-- **Lucide React** — default icons (replaced by extracted SVGs during cloning)
+| Area | Choice |
+| --- | --- |
+| Framework | **Next.js 16.2.1** — App Router, Turbopack, React 19, TypeScript (strict) |
+| Styling | **Tailwind CSS v4** (oklch tokens) + global CSS, `shadcn/ui` (Radix) |
+| 3D | **Three.js** + `@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing` |
+| Animation | **GSAP** + ScrollTrigger, **Framer Motion** / `motion` |
+| Data | **Neon serverless Postgres** (`@neondatabase/serverless`) for early-access signups |
+| Icons | `lucide-react` + extracted SVGs |
 
-## How It Works
+## Prerequisites
 
-The `/clone-website` skill runs a multi-phase pipeline:
+- [Node.js](https://nodejs.org/) **24+**
+- A Neon Postgres connection string (only required for the `/api/early-access` endpoint — the site renders fine without it; the form will error on submit if unset)
 
-1. **Reconnaissance** — screenshots, design token extraction, interaction sweep (scroll, click, hover, responsive)
-2. **Foundation** — updates fonts, colors, globals, downloads all assets
-3. **Component Specs** — writes detailed spec files (`docs/research/components/`) with exact computed CSS values, states, behaviors, and content
-4. **Parallel Build** — dispatches builder agents in git worktrees, one per section/component
-5. **Assembly & QA** — merges worktrees, wires up the page, runs visual diff against the original
+## Quick Start
 
-Each builder agent receives the full component specification inline — exact `getComputedStyle()` values, interaction models, multi-state content, responsive breakpoints, and asset paths. No guessing.
+```bash
+git clone https://github.com/Sz33/agentpatrol-clean.git
+cd agentpatrol-clean
+npm install
 
-## Use Cases
+# optional — only needed for the early-access form to persist
+echo 'DATABASE_URL="postgres://..."' > .env.local
 
-- **Platform migration** — rebuild a site you own from WordPress/Webflow/Squarespace into a modern Next.js codebase
-- **Lost source code** — your site is live but the repo is gone, the developer left, or the stack is legacy. Get the code back in a modern format
-- **Learning** — deconstruct how production sites achieve specific layouts, animations, and responsive behavior by working with real code
-
-## Not Intended For
-
-- **Phishing or impersonation** — this project must not be used for deceptive purposes, impersonation, or any activity that breaks the law.
-- **Passing off someone's design as your own** — logos, brand assets, and original copy belong to their owners.
-- **Violating terms of service** — some sites explicitly prohibit scraping or reproduction. Check first.
-
-## Project Structure
-
+npm run dev          # http://localhost:3000
 ```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    icons.tsx       # Extracted SVG icons
-  lib/utils.ts      # cn() utility
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  images/           # Downloaded images from target
-  videos/           # Downloaded videos from target
-  seo/              # Favicons, OG images
-docs/
-  research/         # Extraction output & component specs
-  design-references/ # Screenshots
-scripts/
-  sync-agent-rules.sh  # Regenerate agent instruction files
-  sync-skills.mjs      # Regenerate /clone-website for all platforms
-AGENTS.md           # Agent instructions (single source of truth)
-CLAUDE.md           # Claude Code config (imports AGENTS.md)
-GEMINI.md           # Gemini CLI config (imports AGENTS.md)
+
+Production:
+
+```bash
+npm run build
+npm run start        # serves the optimized build on :3000 (PORT=xxxx to override)
 ```
 
 ## Commands
 
 ```bash
-npm run dev    # Start dev server
-npm run build  # Production build
-npm run lint   # ESLint check
-npm run typecheck # TypeScript check
-npm run check  # Run lint + typecheck + build
+npm run dev        # Dev server (Turbopack)
+npm run build      # Production build
+npm run start      # Serve the production build
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm run check      # lint + typecheck + build
 ```
 
-### If using docker
+## Page Composition
 
-```bash
-docker compose up app --build # build and run the app
-docker compose up dev --build # run the app in dev mode on port 3001
+Rendered in `src/app/page.tsx`, top to bottom:
+
+1. **SolaisLoadingScreen** — entry loader
+2. **Navbar** (`hero-3d/Navbar`) — brand, nav links, "Request Early Access" CTA (opens modal)
+3. **TeamHero** — fixed 3D robot canvas (`Hero3D` → `RobotScene`), headline, floating status chips
+4. **TeamProblem** — MagicCard bento "Now what?" problem cards
+5. **AboutFlythrough** — scroll-driven 3D fly-through
+6. **SecuringHeadingZone**
+7. **StackingSteps** — pinned, stacking how-it-works terminal cards
+8. **FeaturesSection** — "What AgentPatrol Does" MagicCard grid
+9. **SolaisMarqueeSection**
+10. **WhyKernelSection** — application-layer vs. kernel-level comparison
+11. **LiveDemoSection** — scripted live threat-catch terminal demo
+12. **CinematicFooter** (`ui/motion-footer`) — curtain-reveal footer
+13. **CustomCursor**, plus a global **Early-Access modal** wired via `EarlyAccessContext` and surfaced by every "Request Early Access" / "Try on your agent" CTA
+
+## Key Behaviors
+
+- **Early-access modal** — global context (`EarlyAccessContext` / `EarlyAccessRoot`); all CTAs across Navbar, hero, feature, demo, and footer call `open()`. Submissions POST to `/api/early-access`.
+- **`POST /api/early-access`** — `src/app/api/early-access/route.ts`. Lazily creates the table and inserts the email via Neon. `neon()` is instantiated **inside** the handler (not at module scope) so the build doesn't require `DATABASE_URL`.
+- **3D robot** — single fixed canvas shared across the hero + problem zones; scroll-driven rotation/eye-color, faded out past the problem section. Static (non-spinning) pose on touch devices.
+- **Responsive** — three-tier system in `globals.css` (`≤640px` phone, `641–1024px` tablet) with `mobile-hide` / `mobile-grid-1` / `mobile-stack` utilities; hero relayout, robot constraint, and headline reflow on mobile. `viewport` export set in `layout.tsx`.
+- **Scroll restoration** — `ScrollToTopOnReload` forces every refresh back to the hero (`history.scrollRestoration = "manual"`).
+
+## Project Structure
+
+```
+src/
+  app/
+    layout.tsx              # fonts, metadata, viewport, EarlyAccessRoot, ScrollToTopOnReload
+    page.tsx                # page composition
+    globals.css             # design tokens + responsive system
+    api/early-access/route.ts
+  components/
+    team-hero/              # TeamHero, Hero3D, RobotScene, TeamProblem
+    hero-3d/                # Navbar, Hero
+    ui/ , magicui/          # shadcn primitives + MagicCard/MagicBento
+    *.tsx                   # section components
+    EarlyAccess*            # modal + context + provider
+    ScrollToTopOnReload.tsx
+  lib/    types/    hooks/
+public/                     # 3d models, robot assets, images, videos, seo, favicon
 ```
 
-## Updating for Other Platforms
+## Deployment
 
-Two source-of-truth files power all platform support. Edit the source, then run the sync script:
-
-| What                   | Source of truth                         | Sync command                       |
-| ---------------------- | --------------------------------------- | ---------------------------------- |
-| Project instructions   | `AGENTS.md`                             | `bash scripts/sync-agent-rules.sh` |
-| `/clone-website` skill | `.claude/skills/clone-website/SKILL.md` | `node scripts/sync-skills.mjs`     |
-
-Each script regenerates the platform-specific copies automatically. Agents that read the source files natively need no regeneration.
-
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=JCodesMore/ai-website-cloner-template&type=Date)](https://star-history.com/#JCodesMore/ai-website-cloner-template&Date)
+Standard Next.js. On Vercel (or any Node 24+ host): set `DATABASE_URL` for the early-access endpoint, then deploy. `npm run build && npm run start` is verified to produce a working server returning HTTP 200.
 
 ## License
 
